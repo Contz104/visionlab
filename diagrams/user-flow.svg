@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 250" width="980" height="250" font-family="Arial, Helvetica, sans-serif">
+  <rect width="980" height="250" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <text x="24" y="34" font-size="18" font-weight="bold" fill="#111111">VISIONLAB — Main Student Task Flow</text>
+  <text x="24" y="54" font-size="11.5" fill="#444444">Primary end-to-end journey from launching the app to tracking experiment completion (with optional audio and safety check).</text>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111111"/>
+    </marker>
+  </defs>
+  <!-- Row 1 -->
+  <rect x="24" y="82" width="144" height="54" rx="8" fill="#e9e9e9" stroke="#111111" stroke-width="2"/>
+  <text x="96" y="106" text-anchor="middle" font-size="12" font-weight="bold" fill="#111">1. Welcome</text>
+  <text x="96" y="122" text-anchor="middle" font-size="10" fill="#333">Start / A11y info</text>
+  <line x1="168" y1="109" x2="206" y2="109" stroke="#111111" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="210" y="82" width="144" height="54" rx="8" fill="#f5f5f5" stroke="#111111" stroke-width="2"/>
+  <text x="282" y="106" text-anchor="middle" font-size="12" font-weight="bold" fill="#111">2. Dashboard</text>
+  <text x="282" y="122" text-anchor="middle" font-size="10" fill="#333">Categories / Resume</text>
+  <line x1="354" y1="109" x2="392" y2="109" stroke="#111111" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="396" y="82" width="154" height="54" rx="8" fill="#f5f5f5" stroke="#111111" stroke-width="2"/>
+  <text x="473" y="106" text-anchor="middle" font-size="12" font-weight="bold" fill="#111">3. Experiment Library</text>
+  <text x="473" y="122" text-anchor="middle" font-size="10" fill="#333">Filter &amp; choose lab</text>
+  <line x1="550" y1="109" x2="588" y2="109" stroke="#111111" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="592" y="82" width="154" height="54" rx="8" fill="#f5f5f5" stroke="#111111" stroke-width="2"/>
+  <text x="669" y="106" text-anchor="middle" font-size="12" font-weight="bold" fill="#111">4. Experiment Details</text>
+  <text x="669" y="122" text-anchor="middle" font-size="10" fill="#333">Objective &amp; materials</text>
+  <line x1="746" y1="109" x2="784" y2="109" stroke="#111111" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="788" y="82" width="166" height="54" rx="8" fill="#dcdcdc" stroke="#111111" stroke-width="2.5"/>
+  <text x="871" y="106" text-anchor="middle" font-size="12" font-weight="bold" fill="#111">5. Safety Instructions</text>
+  <text x="871" y="122" text-anchor="middle" font-size="10" fill="#222">[!] Review before start</text>
+
+  <!-- Connector Row 1 -> Row 2 -->
+  <path d="M871 136 L871 156 L112 156 L112 170" fill="none" stroke="#111111" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Row 2 -->
+  <rect x="24" y="174" width="178" height="54" rx="8" fill="#f5f5f5" stroke="#111111" stroke-width="2"/>
+  <text x="113" y="198" text-anchor="middle" font-size="12" font-weight="bold" fill="#111">6. Experiment Guide</text>
+  <text x="113" y="214" text-anchor="middle" font-size="10" fill="#333">1 instruction per step</text>
+  <line x1="202" y1="201" x2="246" y2="201" stroke="#111111" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="250" y="174" width="194" height="54" rx="8" fill="#efefef" stroke="#111111" stroke-width="2" stroke-dasharray="5 3"/>
+  <text x="347" y="198" text-anchor="middle" font-size="12" font-weight="bold" fill="#111">7. Listen to Instructions</text>
+  <text x="347" y="214" text-anchor="middle" font-size="10" fill="#333">Read Aloud / Pause / Replay</text>
+  <line x1="444" y1="201" x2="488" y2="201" stroke="#111111" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="492" y="174" width="194" height="54" rx="8" fill="#f5f5f5" stroke="#111111" stroke-width="2"/>
+  <text x="589" y="198" text-anchor="middle" font-size="12" font-weight="bold" fill="#111">8. Complete Steps</text>
+  <text x="589" y="214" text-anchor="middle" font-size="10" fill="#333">Mark done · Next / Prev</text>
+  <line x1="686" y1="201" x2="730" y2="201" stroke="#111111" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="734" y="174" width="220" height="54" rx="8" fill="#222222" stroke="#111111" stroke-width="2"/>
+  <text x="844" y="198" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">9. Progress Tracker</text>
+  <text x="844" y="214" text-anchor="middle" font-size="10" fill="#e0e0e0">Saved in LocalStorage</text>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 220" width="420" height="220" role="img" aria-label="VISIONLAB accessible lab concept illustration">
+  <rect x="4" y="4" width="412" height="212" rx="16" fill="#0b1220" stroke="#ffd60a" stroke-width="4"/>
+  <text x="210" y="42" text-anchor="middle" fill="#ffd60a" font-family="Arial, sans-serif" font-size="22" font-weight="800">VISIONLAB CONCEPT</text>
+  <rect x="28" y="64" width="110" height="122" rx="10" fill="#16233d" stroke="#ffffff" stroke-width="3"/>
+  <text x="83" y="108" text-anchor="middle" fill="#ffd60a" font-family="Arial, sans-serif" font-size="28" font-weight="800">Aa+</text>
+  <text x="83" y="142" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="13" font-weight="700">High Contrast</text>
+  <text x="83" y="162" text-anchor="middle" fill="#dbe5f5" font-family="Arial, sans-serif" font-size="12">&amp; Large Text</text>
+  <rect x="155" y="64" width="110" height="122" rx="10" fill="#16233d" stroke="#ffffff" stroke-width="3"/>
+  <text x="210" y="108" text-anchor="middle" fill="#5cc8ff" font-family="Arial, sans-serif" font-size="26" font-weight="800">1 / 6</text>
+  <text x="210" y="142" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="13" font-weight="700">Step-by-Step</text>
+  <text x="210" y="162" text-anchor="middle" fill="#dbe5f5" font-family="Arial, sans-serif" font-size="12">One Instruction</text>
+  <rect x="282" y="64" width="110" height="122" rx="10" fill="#16233d" stroke="#ffffff" stroke-width="3"/>
+  <path d="M322 110 L336 96 V124 Z" fill="#ffd60a"/>
+  <path d="M344 98 A16 16 0 0 1 344 122" fill="none" stroke="#ffd60a" stroke-width="4" stroke-linecap="round"/>
+  <text x="337" y="142" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="13" font-weight="700">Audio Guide</text>
+  <text x="337" y="162" text-anchor="middle" fill="#dbe5f5" font-family="Arial, sans-serif" font-size="12">Read &amp; Replay</text>
+</svg>

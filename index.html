@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark-hc" data-text-size="medium" data-scale="100" data-spacing="normal" data-clutter="normal">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="VISIONLAB — An accessible science experiment web application prototype designed for secondary school students with low vision." />
+  <title>VISIONLAB — Accessible Science Experiment Prototype</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div id="live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Academic Prototype Notice -->
+  <div class="proto-banner" role="note">
+    <div class="proto-banner-inner">
+      <span class="proto-badge">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+        Academic HCI Prototype — UTeM Group Project (No Backend / No Login)
+      </span>
+      <span>Shortcuts: <strong>Alt+R</strong> Read · <strong>Alt+A</strong> Settings · <strong>Alt+N/P</strong> Step</span>
+    </div>
+  </div>
+
+  <!-- Persistent Header & Navigation -->
+  <header class="site-header">
+    <div class="header-inner">
+      <button type="button" class="brand" data-nav="welcome" aria-label="VISIONLAB Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 3h6M10 3v6.5L5.2 18A2 2 0 0 0 7 21h10a2 2 0 0 0 1.8-3L14 9.5V3"/>
+            <path d="M7.5 15h9"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>VISIONLAB</strong>
+          <span>Accessible Science Lab Guide</span>
+        </span>
+      </button>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-sm btn-secondary" data-nav="settings" aria-label="Open Accessibility Settings">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+          <span>Accessibility</span>
+        </button>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="main-nav">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          Menu
+        </button>
+      </div>
+    </div>
+
+    <nav class="main-nav" id="main-nav" aria-label="Primary Navigation">
+      <ul class="nav-list">
+        <li><button type="button" class="nav-btn" data-nav="welcome" aria-current="page">Welcome</button></li>
+        <li><button type="button" class="nav-btn" data-nav="dashboard">Dashboard</button></li>
+        <li><button type="button" class="nav-btn" data-nav="library">Experiments</button></li>
+        <li><button type="button" class="nav-btn" data-nav="guide">Step Guide</button></li>
+        <li><button type="button" class="nav-btn" data-nav="audio">Audio Assistant</button></li>
+        <li><button type="button" class="nav-btn" data-nav="settings">Settings</button></li>
+        <li><button type="button" class="nav-btn" data-nav="progress">Progress</button></li>
+        <li><button type="button" class="nav-btn" data-nav="teacher">Teacher Info</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main id="main-content" class="main-content">
+
+    <!-- A. WELCOME SCREEN -->
+    <section id="view-welcome" class="view-section active" aria-labelledby="welcome-heading">
+      <div class="hero">
+        <div>
+          <span class="eyebrow">Inclusive Secondary School Science</span>
+          <h1 id="welcome-heading">VISIONLAB: Accessible Science Experiments</h1>
+          <p class="lead">
+            Follow science experiments step by step with high-contrast text, clear visual layout,
+            adjustable display settings, and built-in read-aloud audio support designed for students with low vision.
+          </p>
+          <div class="btn-group">
+            <button type="button" class="btn btn-primary btn-lg" data-goto="dashboard">
+              Start Exploring →
+            </button>
+            <button type="button" class="btn btn-secondary btn-lg" data-goto="settings">
+              Adjust Text &amp; Contrast
+            </button>
+            <button type="button" class="btn btn-lg" data-speak-text="Welcome to VISIONLAB, an accessible science experiment guide for secondary school students with low vision. Press Start Exploring to open your dashboard, or choose Adjust Text and Contrast to personalise your display." data-speak-label="Welcome Introduction">
+              Listen to Intro
+            </button>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <svg viewBox="0 0 280 210" role="img" aria-label="High-contrast illustration of a science beaker, magnifying glass, and sound waves representing accessible science learning">
+            <rect x="6" y="6" width="268" height="198" rx="14" fill="#16233d" stroke="#ffd60a" stroke-width="4"/>
+            <path d="M98 38 H146 M108 38 V92 L70 156 A12 12 0 0 0 81 174 H163 A12 12 0 0 0 174 156 L136 92 V38" fill="#0b1220" stroke="#ffffff" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M84 140 H160 L166 158 H78 Z" fill="#ffd60a"/>
+            <circle cx="114" cy="122" r="6" fill="#5cc8ff"/>
+            <circle cx="132" cy="112" r="5" fill="#5cc8ff"/>
+            <path d="M196 82 A32 32 0 0 1 196 136" fill="none" stroke="#ffd60a" stroke-width="5" stroke-linecap="round"/>
+            <path d="M214 66 A50 50 0 0 1 214 152" fill="none" stroke="#5cc8ff" stroke-width="5" stroke-linecap="round"/>
+            <text x="140" y="194" text-anchor="middle" fill="#ffd60a" font-size="13" font-weight="800">CLEAR · HIGH CONTRAST · AUDIO</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="grid grid-3 section-spacer">
+        <div class="card">
+          <h2>High-Contrast Design</h2>
+          <p>Dark navy, pure black, or accessible light themes with bright labels and icons — never relying on colour alone.</p>
+        </div>
+        <div class="card">
+          <h2>One Step at a Time</h2>
+          <p>Focused experiment instructions eliminate visual crowding and prevent losing your place while zooming in.</p>
+        </div>
+        <div class="card">
+          <h2>Built-In Audio Guide</h2>
+          <p>Web Speech API reads instructions, materials, and safety notes aloud with adjustable speed and replay controls.</p>
+        </div>
+      </div>
+
+      <div class="callout callout-tip section-spacer">
+        <div>
+          <span class="callout-label">Accessibility Information &amp; WCAG 2.2 AA Reference</span>
+          <span>
+            This prototype follows WCAG 2.2 AA principles including high contrast ratios, large target areas (≥52px buttons),
+            keyboard-operable controls, visible focus rings, and scalable text. Low-fidelity mobile wireframes are available at
+            <a href="wireframes/wireframes.html">wireframes/wireframes.html</a>.
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- B. DASHBOARD -->
+    <section id="view-dashboard" class="view-section" aria-labelledby="dashboard-heading">
+      <span class="eyebrow">Student Workspace</span>
+      <h1 id="dashboard-heading">Welcome Back to VISIONLAB</h1>
+      <p class="lead">Continue your active experiment, browse subjects, or adjust display and audio preferences.</p>
+      <div id="dashboard-content"></div>
+    </section>
+
+    <!-- C. EXPERIMENT LIBRARY -->
+    <section id="view-library" class="view-section" aria-labelledby="library-heading">
+      <span class="eyebrow">Safe Secondary School Activities</span>
+      <h1 id="library-heading">Experiment Library</h1>
+      <p class="lead">Five classroom-safe science demonstrations designed with clear labels, high-contrast cues, and audio guidance.</p>
+
+      <div class="card" style="margin-bottom:1.25rem">
+        <div class="filter-bar" style="margin-bottom:0">
+          <div class="form-field" style="flex:1;min-width:220px">
+            <label class="field-label" for="library-search">Search Experiments</label>
+            <input type="search" id="library-search" placeholder="e.g., circuit, plant, acid, water..." />
+          </div>
+          <div>
+            <span class="field-label" style="display:block;margin-bottom:0.35rem">Filter by Subject</span>
+            <div class="chip-row" id="library-chips" role="group" aria-label="Experiment category filters"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-2" id="library-grid"></div>
+    </section>
+
+    <!-- D. EXPERIMENT DETAILS -->
+    <section id="view-details" class="view-section" aria-label="Experiment Details">
+      <div id="details-content"></div>
+    </section>
+
+    <!-- E. STEP-BY-STEP EXPERIMENT GUIDE -->
+    <section id="view-guide" class="view-section" aria-label="Step-by-Step Experiment Guide">
+      <div id="guide-content"></div>
+    </section>
+
+    <!-- F. AUDIO ASSISTANT -->
+    <section id="view-audio" class="view-section" aria-labelledby="audio-heading">
+      <span class="eyebrow">Speech Synthesis Support</span>
+      <h1 id="audio-heading">Audio Assistant</h1>
+      <p class="lead">Listen to instructions, adjust reading speed, pause, or replay at your own pace using your browser's built-in voice engine.</p>
+      <div id="audio-content"></div>
+    </section>
+
+    <!-- G. ACCESSIBILITY SETTINGS -->
+    <section id="view-settings" class="view-section" aria-labelledby="settings-heading">
+      <span class="eyebrow">Personalise Your Experience</span>
+      <h1 id="settings-heading">Accessibility Settings</h1>
+      <p class="lead">Customise text size, contrast theme, scaling, spacing, clutter, and audio reading speed. Preferences save automatically.</p>
+      <div id="settings-content"></div>
+    </section>
+
+    <!-- H. PROGRESS TRACKER -->
+    <section id="view-progress" class="view-section" aria-labelledby="progress-heading">
+      <span class="eyebrow">Learning Overview</span>
+      <h1 id="progress-heading">Progress Tracker</h1>
+      <p class="lead">Track completed experiments, finished steps, and overall learning progress saved locally in this browser.</p>
+      <div id="progress-content"></div>
+    </section>
+
+    <!-- I. TEACHER INFORMATION -->
+    <section id="view-teacher" class="view-section" aria-labelledby="teacher-heading">
+      <span class="eyebrow">For Science &amp; Special Education Teachers</span>
+      <h1 id="teacher-heading">Teacher Information &amp; Classroom Guide</h1>
+      <p class="lead">Guidance for integrating VISIONLAB safely alongside hands-on secondary school science lessons.</p>
+      <div id="teacher-content"></div>
+    </section>
+
+  </main>
+
+  <!-- Persistent Audio Control Dock -->
+  <aside class="audio-dock" aria-label="Quick Audio Controls">
+    <div class="audio-dock-inner">
+      <div style="display:flex;align-items:center;gap:0.75rem">
+        <span class="audio-status-pill" id="audio-dock-status">
+          <span class="audio-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span>Ready</span>
+        </span>
+        <span class="audio-dock-label" id="audio-dock-label">VISIONLAB Audio Ready</span>
+      </div>
+      <div class="btn-group" style="gap:0.45rem">
+        <button type="button" class="btn btn-sm btn-primary" data-audio-action="play">Read Aloud</button>
+        <button type="button" class="btn btn-sm" id="dock-pause-btn" data-audio-action="pause">Pause</button>
+        <button type="button" class="btn btn-sm" data-audio-action="replay">Repeat</button>
+        <button type="button" class="btn btn-sm" data-audio-action="stop">Stop</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span><strong>VISIONLAB</strong> — Academic HCI Prototype (Universiti Teknikal Malaysia Melaka — UTeM). No paid APIs or external backend required.</span>
+      <div class="btn-group" style="gap:0.75rem">
+        <a href="wireframes/wireframes.html">Low-Fidelity Wireframes</a>
+        <a href="documentation/requirements_gathering.md">Documentation</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/experiments.js"></script>
+  <script src="js/speech.js"></script>
+  <script src="js/accessibility.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>VISIONLAB — HCI Final Report (6 Pages)</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+      color: #0f172a;
+      background: #ffffff;
+      font-size: 8.6pt;
+      line-height: 1.32;
+    }
+    .page {
+      width: 210mm;
+      height: 297mm;
+      padding: 11mm 13mm 11mm 13mm;
+      position: relative;
+      page-break-after: always;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+    .page:last-child { page-break-after: auto; }
+    .page-body { flex: 1; }
+
+    /* Cover-style compact header on Page 1 */
+    .hero-banner {
+      background: #0b1220;
+      color: #ffffff;
+      border-bottom: 4px solid #ffd60a;
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin-bottom: 8px;
+    }
+    .hero-kicker {
+      font-size: 7.2pt;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #ffd60a;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+    .hero-banner h1 {
+      margin: 0 0 3px;
+      font-size: 14.5pt;
+      line-height: 1.15;
+      color: #ffffff;
+      border: none;
+      padding: 0;
+    }
+    .hero-banner p {
+      margin: 0;
+      font-size: 8.3pt;
+      color: #dbe5f5;
+    }
+
+    /* Running header for pages 2–6 */
+    .run-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2.5px solid #0b1220;
+      padding-bottom: 4px;
+      margin-bottom: 8px;
+    }
+    .run-head strong {
+      font-size: 10.5pt;
+      color: #0b1220;
+      letter-spacing: 0.02em;
+    }
+    .run-head span {
+      font-size: 7.4pt;
+      font-weight: 700;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    h2 {
+      font-size: 9.8pt;
+      color: #0b1220;
+      margin: 8px 0 3.5px;
+      padding: 2px 6px;
+      background: #eef2f9;
+      border-left: 3.5px solid #0b1220;
+    }
+    h3 {
+      font-size: 8.7pt;
+      color: #1e3a8a;
+      margin: 5px 0 2px;
+    }
+    p { margin: 0 0 4px; text-align: justify; }
+    ul, ol { margin: 2px 0 4px 15px; padding: 0; }
+    li { margin-bottom: 1.8px; }
+
+    /* Team table compact */
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .team-box, .notice-box {
+      border: 1px solid #cbd5e1;
+      border-radius: 5px;
+      padding: 5px 8px;
+      background: #f8fafc;
+      font-size: 7.6pt;
+    }
+    .notice-box {
+      background: #fffbeb;
+      border-color: #d97706;
+    }
+    .notice-box strong { color: #92400e; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 3px 0 6px;
+      font-size: 7.5pt;
+      line-height: 1.24;
+    }
+    th, td {
+      border: 1px solid #94a3b8;
+      padding: 3.2px 4.6px;
+      vertical-align: top;
+      text-align: left;
+    }
+    th {
+      background: #0b1220;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 7.3pt;
+    }
+    tbody tr:nth-child(even) { background: #f8fafc; }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .card {
+      border: 1px solid #94a3b8;
+      border-top: 3px solid #0b1220;
+      border-radius: 4px;
+      padding: 6px 8px;
+      background: #f8fafc;
+      margin-bottom: 6px;
+    }
+    .card-gold {
+      border-top-color: #ca8a04;
+      background: #fefce8;
+    }
+    .card h3 { margin-top: 0; color: #0b1220; font-size: 8.6pt; }
+
+    /* Wireframe grid on Page 4 */
+    .wf-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+      margin: 4px 0 6px;
+    }
+    .wf-tile {
+      border: 1.2px solid #334155;
+      border-radius: 4px;
+      padding: 2px;
+      background: #ffffff;
+      text-align: center;
+    }
+    .wf-tile img {
+      width: auto;
+      max-width: 100%;
+      height: 79mm;
+      margin: 0 auto;
+      display: block;
+    }
+
+    .diagram-frame {
+      border: 1px solid #64748b;
+      border-radius: 4px;
+      padding: 3px;
+      background: #ffffff;
+      margin: 3px 0 5px;
+    }
+    .diagram-frame img {
+      width: auto;
+      max-width: 100%;
+      max-height: 39mm;
+      margin: 0 auto;
+      display: block;
+    }
+    .p3-tight table { margin: 2px 0 4px; font-size: 6.95pt; line-height: 1.18; }
+    .p3-tight th, .p3-tight td { padding: 2px 3.8px; }
+    .p3-tight h2 { margin: 5px 0 2.5px; }
+    .p3-tight p { font-size: 7.9pt; margin-bottom: 3px; line-height: 1.24; }
+
+    .badge-id {
+      display: inline-block;
+      background: #0b1220;
+      color: #ffd60a;
+      font-weight: 700;
+      font-size: 7pt;
+      padding: 0.5px 4px;
+      border-radius: 3px;
+      white-space: nowrap;
+    }
+
+    .placeholder-box {
+      border: 2px dashed #0b1220;
+      background: #eef2f9;
+      border-radius: 5px;
+      padding: 5px 9px;
+      margin: 5px 0;
+      font-size: 8pt;
+    }
+    .placeholder-box strong { color: #0b1220; }
+
+    .refs p {
+      font-size: 7.1pt;
+      line-height: 1.22;
+      padding-left: 14px;
+      text-indent: -14px;
+      margin-bottom: 2.5px;
+      text-align: left;
+    }
+
+    .page-foot {
+      border-top: 1px solid #cbd5e1;
+      padding-top: 3px;
+      margin-top: 4px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 7.2pt;
+      color: #475569;
+    }
+    .small-tbl td, .small-tbl th { padding: 2.6px 4px; font-size: 7.2pt; }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== PAGE 1 ==================== -->
+  <section class="page">
+    <div class="page-body">
+      <div class="hero-banner">
+        <div class="hero-kicker">Universiti Teknikal Malaysia Melaka (UTeM) · Human-Computer Interaction (PBL Group Report)</div>
+        <h1>VISIONLAB: Designing an Accessible Science Experiment Application for Low-Vision Secondary School Students</h1>
+        <p>Final HCI Documentation · Low-Fidelity Prototype, Interaction Design, UX Rationale &amp; Usability Study Plan · WCAG 2.2 AA Reference</p>
+      </div>
+
+      <div class="meta-grid">
+        <div class="team-box">
+          <strong>Team Members (Computer Science, UTeM):</strong><br/>
+          1. Husam Abdulatef Ahmed Yousef Harpah (<code>B032320128</code>) — Team Leader<br/>
+          2. Nur Damia Binti Kamaruddin (<code>B032510596</code>) — Member<br/>
+          3. Dzul Wan Adha Bin Mat Nasir (<code>B032510592</code>) — Member<br/>
+          4. Ahmad Haziq Mirza Bin Muhamad Zulkifli (<code>B032410508</code>) — Member
+        </div>
+        <div class="notice-box">
+          <strong>Academic Integrity Statement:</strong> No real interviews, observations, questionnaires, or usability tests with students have been conducted yet. Insights labelled <em>"Farid"</em> come from a <strong>simulated role-play interview exercise</strong>, not empirical field data. All evaluation targets are <strong>proposed benchmarks</strong>.
+        </div>
+      </div>
+
+      <h2>1.1 Project Overview, Problem Statement &amp; Objectives</h2>
+      <p>
+        Secondary school science practicals rely heavily on small printed worksheets, fine graduations on measuring cylinders, clear glassware on pale tables, whiteboard notes, and pastel colour indicators. Students with <strong>low vision</strong>—residual sight not fully corrected by spectacles—often struggle to read instructions, verify safety hazards, and keep pace with peers, leaving them as passive observers rather than active learners (Supalo et al., 2016). Standard screen zoom frequently causes horizontal scrolling and loss of context, while uncustomised screen readers can speak too rapidly or repeat redundant interface labels.
+      </p>
+      <p>
+        <strong>Main Objective:</strong> Design <strong>VISIONLAB</strong>, an accessible web application prototype that combines high-contrast visual presentation, adjustable typography/spacing, single-step instructions, and browser-based Web Speech API audio assistance so low-vision secondary school students can conduct safe science experiments with greater <strong>independence, confidence, and usability</strong>.
+      </p>
+
+      <h2>1.2 Proposed HCI Requirements Gathering Methods (20%)</h2>
+      <p>Aligned with human-centred design (ISO 9241-210:2019), four methods are <strong>proposed</strong> for empirical requirements gathering:</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:17%">Method</th>
+            <th style="width:20%">Purpose</th>
+            <th style="width:18%">Target Participants</th>
+            <th style="width:20%">Information Collected</th>
+            <th style="width:13%">Advantages</th>
+            <th style="width:12%">Limitations</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Literature Review</strong></td>
+            <td>Establish evidence-based accessibility &amp; STEM standards.</td>
+            <td>WCAG 2.2, W3C COGA, ISO 9241-210, peer-reviewed papers.</td>
+            <td>Contrast ratios, font scaling, lab adaptations, barriers.</td>
+            <td>Fast, low-cost, no ethics delay.</td>
+            <td>Lacks local school context.</td>
+          </tr>
+          <tr>
+            <td><strong>2. Semi-Structured Interviews</strong></td>
+            <td>Explore lived lab problems without leading with app solutions.</td>
+            <td>5–8 low-vision students, 2–3 science &amp; 1–2 special-ed teachers.</td>
+            <td>Reading barriers, safety fears, pacing, coping habits.</td>
+            <td>Rich depth; flexible probing.</td>
+            <td>Time-consuming; consent required.</td>
+          </tr>
+          <tr>
+            <td><strong>3. Observation</strong></td>
+            <td>Observe real practical workflows and desk hazards.</td>
+            <td>Inclusive science lab sessions &amp; lab assistants.</td>
+            <td>Glare, glassware contrast, teacher verbalisation.</td>
+            <td>Captures tacit actions missed verbally.</td>
+            <td>Hawthorne effect; strict safety rules.</td>
+          </tr>
+          <tr>
+            <td><strong>4. Questionnaire</strong></td>
+            <td>Quantify format needs across wider groups.</td>
+            <td>Secondary students &amp; science educators.</td>
+            <td>Digital/Braille preference, audio use, top hazards.</td>
+            <td>Scalable, anonymous, statistical.</td>
+            <td>Less nuanced; must be accessible.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Role-Play Persona &amp; Lecturer Feedback Integration (Assumed Design Scenario)</h3>
+      <p>
+        During preparation, the team drafted a role-play semi-structured interview with persona <em>"Farid"</em> (15-year-old Form 3 student, SMK Temenggong; monocular residual vision). Following <strong>lecturer (Miss Sherry) feedback</strong>, the team removed solution-biased wording (earlier draft name <em>"VisionMate"</em> and leading app-feature questions <code>c.2–c.11</code>) so problem-discovery interviews focus strictly on user pain points, while retaining clear informed-consent statements. Key assumed persona insights guiding VISIONLAB include: (i) preferring digital dark-mode text over heavy printed books, (ii) avoiding pale colours and crowded menus, (iii) needing <strong>one step at a time</strong> without losing scroll position when zoomed, (iv) desiring repeatable, paced audio guidance, and (v) wanting hands-on independence using residual vision by choice alongside teacher supervision.
+      </p>
+
+      <h2>1.3 Stakeholder Analysis</h2>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:22%">Stakeholder Group</th>
+            <th style="width:42%">Identified / Expected Needs</th>
+            <th style="width:36%">VISIONLAB Design Response</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Low-Vision Secondary Students</strong></td>
+            <td>Readable large text, high contrast, audio assistance, simple navigation, safety clarity, independent hands-on learning.</td>
+            <td>Dark Navy / Pure Black / Light themes; S/M/L text + reflow scaling; one-step guide; Web Speech API controls.</td>
+          </tr>
+          <tr>
+            <td><strong>Science Teachers</strong></td>
+            <td>Clear structured experiment instructions, safe procedures, student progress monitoring, easy classroom integration.</td>
+            <td>5 safe classroom labs; structured Objective/Materials/Safety layout; Teacher Info module with demo progress view.</td>
+          </tr>
+          <tr>
+            <td><strong>Special Education Teachers</strong></td>
+            <td>Flexible accessibility settings, individualised pacing, adaptable learning materials supporting diverse residual vision.</td>
+            <td>Persistent LocalStorage profiles (theme, font, spacing, clutter, audio speed); low-vision lab setup checklist.</td>
+          </tr>
+          <tr>
+            <td><strong>School Administrators</strong></td>
+            <td>Accessible educational resources, practical zero-cost deployment, easy maintenance, student privacy protection.</td>
+            <td>Static HTML/CSS/JS prototype running locally offline; no paid APIs, no login, no server or external tracking.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="page-foot">
+      <span>VISIONLAB — HCI Final Documentation (UTeM)</span>
+      <span>Page 1 of 6 · Introduction &amp; Requirements Gathering</span>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 2 ==================== -->
+  <section class="page">
+    <div class="page-body">
+      <div class="run-head">
+        <strong>2. Requirements Specification</strong>
+        <span>VISIONLAB · Functional &amp; Non-Functional Requirements</span>
+      </div>
+
+      <p>
+        Based on the problem analysis, stakeholder needs, WCAG 2.2 AA standards (W3C, 2023), and insights from the team's assumed role-play scenario, the requirements below define the scope of the <strong>VISIONLAB</strong> prototype. Each requirement carries a unique identifier (<code>FR</code> / <code>NFR</code>) for traceability across wireframes, prototype implementation, and usability testing.
+      </p>
+
+      <h2>2.1 Functional Requirements (FR01–FR10)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:8%">ID</th>
+            <th style="width:24%">Requirement Name</th>
+            <th style="width:52%">Specification / Expected System Behaviour</th>
+            <th style="width:16%">Priority / Module</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="badge-id">FR01</span></td>
+            <td><strong>Welcome &amp; Accessibility Intro</strong></td>
+            <td>Present VISIONLAB branding, plain-language introduction, prominent <em>Start Exploring</em> button, accessibility shortcut, and <em>Listen to Intro</em> audio trigger.</td>
+            <td>High · Welcome</td>
+          </tr>
+          <tr>
+            <td><span class="badge-id">FR02</span></td>
+            <td><strong>Dashboard &amp; Quick Resume</strong></td>
+            <td>Display welcome greeting, active experiment continuation card, subject category shortcuts, quick text/contrast toggles, and overall progress bar.</td>
+            <td>High · Dashboard</td>
+          </tr>
+          <tr>
+            <td><span class="badge-id">FR03</span></td>
+            <td><strong>Experiment Library &amp; Filtering</strong></td>
+            <td>Host at least five safe secondary-school experiments (<em>Plant Growth, Water Filtration, Simple Circuit, States of Matter, Acid &amp; Base</em>) with category, duration, difficulty, search, and filter chips.</td>
+            <td>High · Library</td>
+          </tr>
+          <tr>
+            <td><span class="badge-id">FR04</span></td>
+            <td><strong>Details &amp; Safety Checklist</strong></td>
+            <td>Show experiment objective, learning outcomes, interactive materials checklist, and high-visibility <strong>Safety Instructions</strong> displayed <em>before</em> the start guide button.</td>
+            <td>High · Details</td>
+          </tr>
+          <tr>
+            <td><span class="badge-id">FR05</span></td>
+            <td><strong>Step-by-Step Guide</strong></td>
+            <td>Display strictly <strong>one instruction per step</strong> using oversized text, progress bar, step-jump indicator, high-contrast diagram, per-step safety reminder, completion toggle, and Previous/Next buttons.</td>
+            <td>High · Step Guide</td>
+          </tr>
+          <tr>
+            <td><span class="badge-id">FR06</span></td>
+            <td><strong>Audio Assistant (TTS)</strong></td>
+            <td>Integrate browser-native Web Speech API providing Read Aloud, Play/Pause/Resume, Replay, Stop, adjustable speech speed (0.75×–1.4×), and visible playing status badge.</td>
+            <td>High · Audio</td>
+          </tr>
+          <tr>
+            <td><span class="badge-id">FR07</span></td>
+            <td><strong>Accessibility Customisation</strong></td>
+            <td>Enable toggling text size (Small 16px, Medium 19px, Large 23px), contrast theme (Dark Navy HC, Pure Black HC, Light), interface scale (100/115/130%), spacing, reduced clutter, and auto-read.</td>
+            <td>High · Settings</td>
+          </tr>
+          <tr>
+            <td><span class="badge-id">FR08</span></td>
+            <td><strong>Progress Tracker &amp; Persistence</strong></td>
+            <td>Track completed experiments, active lab, and completed steps with visual + textual progress bars, saved automatically in browser <code>LocalStorage</code> (with reset option).</td>
+            <td>Medium · Progress</td>
+          </tr>
+          <tr>
+            <td><span class="badge-id">FR09</span></td>
+            <td><strong>Teacher Information Section</strong></td>
+            <td>Provide suggested classroom integration steps, low-vision accommodation guidance, and a sample progress review table clearly labelled as prototype demonstration data.</td>
+            <td>Medium · Teacher</td>
+          </tr>
+          <tr>
+            <td><span class="badge-id">FR10</span></td>
+            <td><strong>Keyboard Operability &amp; Shortcuts</strong></td>
+            <td>Support skip-to-content link, logical <code>Tab</code> order, native buttons/controls, and keyboard shortcuts (<code>Alt+R</code> read, <code>Alt+A</code> settings, <code>Alt+N/P</code> next/prev step).</td>
+            <td>Medium · Global</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>2.2 Non-Functional Requirements (NFR01–NFR08)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:8%">ID</th>
+            <th style="width:18%">Quality Attribute</th>
+            <th style="width:56%">Target Specification &amp; Rationale</th>
+            <th style="width:18%">Benchmark / Standard</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="badge-id">NFR01</span></td>
+            <td><strong>Accessibility</strong></td>
+            <td>High text contrast (≥4.5:1 AA, ≥7:1 AAA where feasible), non-colour-only badges (icon + text), semantic HTML5 landmarks, visible 4px focus rings, ≥48–60px touch targets, and ARIA live announcements.</td>
+            <td>WCAG 2.2 AA (W3C, 2023)</td>
+          </tr>
+          <tr>
+            <td><span class="badge-id">NFR02</span></td>
+            <td><strong>Usability</strong></td>
+            <td>Shallow 2-level navigation hierarchy, concise plain-English phrasing suitable for secondary students (ages 13–17), and consistent button placement across views.</td>
+            <td>Nielsen (1994/2020)</td>
+          </tr>
+          <tr>
+            <td><span class="badge-id">NFR03</span></td>
+            <td><strong>Performance</strong></td>
+            <td>Instant local page switching and live CSS variable theme updates (&lt;100 ms DOM response); no external network or cloud API calls required during core use.</td>
+            <td>Local browser static app</td>
+          </tr>
+          <tr>
+            <td><span class="badge-id">NFR04</span></td>
+            <td><strong>Reliability</strong></td>
+            <td>Graceful error handling if Web Speech API or <code>LocalStorage</code> is unavailable, showing a clear fallback notice instead of crashing or failing silently.</td>
+            <td>Defensive client logic</td>
+          </tr>
+          <tr>
+            <td><span class="badge-id">NFR05</span></td>
+            <td><strong>Compatibility</strong></td>
+            <td>Responsive CSS Grid/Flexbox layout adapting smoothly from mobile portrait (≥360px) to tablet and desktop viewports across Chrome, Edge, Firefox, and Safari.</td>
+            <td>Cross-device HTML5/CSS3</td>
+          </tr>
+          <tr>
+            <td><span class="badge-id">NFR06</span></td>
+            <td><strong>Privacy</strong></td>
+            <td>No account creation, login, cookies, analytics, or external server storage; all preferences and demo progress stay strictly inside the user's browser storage.</td>
+            <td>Privacy by design</td>
+          </tr>
+          <tr>
+            <td><span class="badge-id">NFR07</span></td>
+            <td><strong>Maintainability</strong></td>
+            <td>Clean modular code separating data (<code>experiments.js</code>), TTS (<code>speech.js</code>), accessibility state (<code>accessibility.js</code>), UI logic (<code>app.js</code>), and theme tokens (<code>style.css</code>).</td>
+            <td>Modular architecture</td>
+          </tr>
+          <tr>
+            <td><span class="badge-id">NFR08</span></td>
+            <td><strong>Learnability</strong></td>
+            <td>First-time student users can locate a lab, activate Read Aloud, and enlarge text intuitively without reading a separate user manual.</td>
+            <td>ISO 9241-210:2019</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>2.3 Requirements Traceability Snapshot</h2>
+      <div class="card">
+        <p style="margin-bottom:4px">Mapping core low-vision challenges (from literature &amp; assumed role-play persona) directly to testable requirements:</p>
+        <table class="small-tbl" style="margin-bottom:0">
+          <thead>
+            <tr>
+              <th>Identified Challenge</th>
+              <th>Primary Requirement IDs</th>
+              <th>Verification Method</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Zoom breaks layout &amp; causes horizontal scrolling ("lost place")</td>
+              <td><code>FR05</code>, <code>FR07</code>, <code>NFR01</code>, <code>NFR05</code></td>
+              <td>Responsive 130% scale &amp; 200% browser zoom check; Task T5</td>
+            </tr>
+            <tr>
+              <td>Pale pastel labels &amp; clear liquids difficult to distinguish</td>
+              <td><code>FR04</code>, <code>FR07</code>, <code>NFR01</code></td>
+              <td>Contrast ratio check + non-colour-only audit; Task T2</td>
+            </tr>
+            <tr>
+              <td>Eye strain &amp; fast unrepeatable screen-reader output</td>
+              <td><code>FR06</code>, <code>FR07</code>, <code>NFR04</code></td>
+              <td>Web Speech API speed/pause/replay test; Task T4</td>
+            </tr>
+            <tr>
+              <td>Lab safety anxiety &amp; fear of spills or errors</td>
+              <td><code>FR04</code>, <code>FR05</code>, <code>FR09</code></td>
+              <td>Safety-first flow check; Task T2 &amp; T6 recall</td>
+            </tr>
+            <tr>
+              <td>Dependency on peers/teachers for every written step</td>
+              <td><code>FR02</code>, <code>FR05</code>, <code>FR06</code>, <code>FR08</code></td>
+              <td>Unassisted completion rate in usability study (T1–T7)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="page-foot">
+      <span>VISIONLAB — HCI Final Documentation (UTeM)</span>
+      <span>Page 2 of 6 · Requirements Specification</span>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 3 ==================== -->
+  <section class="page p3-tight">
+    <div class="page-body">
+      <div class="run-head">
+        <strong>3. Interaction Design</strong>
+        <span>VISIONLAB · HCI Principles, Flows &amp; Interface Comparison</span>
+      </div>
+
+      <h2>3.1 Applied HCI &amp; Interaction Design Principles (15%)</h2>
+      <p>The interface translates established usability heuristics (Nielsen, 1994/2020) and cognitive accessibility practices (Seeman-Horwitz et al., 2021) into concrete laboratory interaction features:</p>
+      <table class="small-tbl">
+        <thead>
+          <tr>
+            <th style="width:24%">Principle</th>
+            <th style="width:46%">How It Is Applied in VISIONLAB</th>
+            <th style="width:30%">Accessibility Impact</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>1. Visibility of System Status</strong></td><td>Progress bar, <code>Step X of Y</code>, completion pills, live <em>Audio Playing/Paused</em> badge, and <code>aria-live</code> region.</td><td>Reduces disorientation during zoomed or audio use.</td></tr>
+          <tr><td><strong>2. Consistency &amp; Standards</strong></td><td>Uniform header, shallow nav, persistent bottom audio dock, icons always paired with text labels.</td><td>Lowers re-learning effort between screens.</td></tr>
+          <tr><td><strong>3. Recognition vs. Recall</strong></td><td>Continue card on Dashboard, interactive materials checklist, visible step-jump buttons <code>1..6</code>.</td><td>Frees memory while handling physical apparatus.</td></tr>
+          <tr><td><strong>4. User Control &amp; Freedom</strong></td><td>Previous/Next navigation, undoable step toggle, Play/Pause/Replay/Stop, Reset Defaults.</td><td>Students learn at their own calm pace.</td></tr>
+          <tr><td><strong>5. Error Prevention</strong></td><td>Safety box displayed <em>before</em> Start button; non-flame labs; disabled Previous on Step 1.</td><td>Prevents spills, wrong order, and lab anxiety.</td></tr>
+          <tr><td><strong>6. Flexibility &amp; Efficiency</strong></td><td>Quick Dashboard A11y buttons, auto-read toggle, keyboard shortcuts (<code>Alt+R/A/N/P</code>).</td><td>Adapts smoothly to novice and returning users.</td></tr>
+          <tr><td><strong>7. Minimalist Design</strong></td><td>Strictly one instruction per step; generous whitespace; <em>Reduced Visual Clutter</em> mode.</td><td>Eliminates competing visual noise.</td></tr>
+          <tr><td><strong>8. Inclusive Accessibility</strong></td><td>3 contrast themes, 3 text sizes, vertical reflow scaling, ≥48–60px buttons, bold focus rings.</td><td>Aligns with WCAG 2.2 AA &amp; residual-vision choice.</td></tr>
+        </tbody>
+      </table>
+
+      <h2>3.2 Task Flow &amp; Accessibility Flow Diagrams</h2>
+      <div class="diagram-frame">
+        <img src="../diagrams/user-flow.svg" alt="Main student task flow diagram" />
+      </div>
+      <div class="diagram-frame">
+        <img src="../diagrams/accessibility-flow.svg" alt="Accessibility settings flow diagram" />
+      </div>
+
+      <h2>3.3 Interface Type Comparison: GUI vs. VUI vs. Hybrid Audio-Assisted</h2>
+      <table class="small-tbl">
+        <thead>
+          <tr>
+            <th style="width:16%">Dimension</th>
+            <th style="width:27%">Graphical User Interface (GUI)</th>
+            <th style="width:27%">Voice User Interface (VUI)</th>
+            <th style="width:30%">Hybrid GUI + Audio-Assisted (Chosen)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Strengths</strong></td>
+            <td>Fast visual scanning; uses residual sight; unaffected by classroom noise.</td>
+            <td>Hands-free when holding glassware or wet apparatus; zero vision needed.</td>
+            <td>Combines readable high-contrast GUI with user-controlled TTS; zero mic errors; works offline.</td>
+          </tr>
+          <tr>
+            <td><strong>Weaknesses</strong></td>
+            <td>Standard layouts cause eye strain, tiny text, or scroll confusion when zoomed.</td>
+            <td>Unreliable in noisy 25+ student labs; privacy issues; accent recognition errors.</td>
+            <td>Requires tapping a large button or shortcut; voice timbre depends on OS/browser packs.</td>
+          </tr>
+          <tr>
+            <td><strong>Low-Vision Suitability</strong></td>
+            <td>High <em>if</em> designed with large contrast text and vertical reflow.</td>
+            <td>Moderate–High for blind users; fragile in lively secondary classrooms.</td>
+            <td><strong>Optimal:</strong> empowers residual vision <em>and</em> relieves eye fatigue via optional paced audio.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        <strong>Justification:</strong> A hybrid GUI + Audio-Assisted design is chosen because low-vision learners retain useful residual vision and often prefer <em>choosing</em> when to read visually versus listen (mirroring the role-play persona and WCAG 2.2 flexibility). Button-triggered Web Speech API synthesis avoids costly cloud speech recognition while functioning reliably in noisy science laboratories.
+      </p>
+
+      <h2>3.4 WCAG 2.2 AA Design Justification &amp; Known Limitations</h2>
+      <div class="two-col">
+        <div class="card" style="margin-bottom:0;padding:4px 7px;font-size:7.6pt">
+          <h3>Core WCAG 2.2 AA Criteria Addressed</h3>
+          <ul style="margin-bottom:0">
+            <li><strong>1.4.3 / 1.4.11 Contrast:</strong> Dark Navy (<code>#0b1220</code>) with white (~18:1) &amp; yellow (~13:1); Black HC (21:1); Light (&gt;15:1).</li>
+            <li><strong>1.4.1 Use of Color:</strong> Badges always combine icon + text label.</li>
+            <li><strong>1.4.4 / 1.4.10 Resize &amp; Reflow:</strong> Text sizes + 130% scale stack vertically (no sideways scroll).</li>
+            <li><strong>2.4.7 / 2.5.8 Focus &amp; Target Size:</strong> 4px focus outlines; buttons ≥48–60px.</li>
+          </ul>
+        </div>
+        <div class="card card-gold" style="margin-bottom:0;padding:4px 7px;font-size:7.6pt">
+          <h3>Prototype Limitations (Honest Scope)</h3>
+          <ul style="margin-bottom:0">
+            <li>Web Speech API voice quality varies across Chrome, Edge, and Safari.</li>
+            <li>Screen-reader testing (NVDA / TalkBack) is planned in Section 6, not yet performed.</li>
+            <li>No live physical camera OCR, voice-command input, or school cloud database (academic prototype scope).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="page-foot">
+      <span>VISIONLAB — HCI Final Documentation (UTeM)</span>
+      <span>Page 3 of 6 · Interaction Design</span>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 4 ==================== -->
+  <section class="page">
+    <div class="page-body">
+      <div class="run-head">
+        <strong>4. Low-Fidelity Prototype &amp; Accessible UI (25%)</strong>
+        <span>VISIONLAB · 8 Mobile Wireframes &amp; Interactive Web Prototype</span>
+      </div>
+
+      <p>
+        Eight genuine monochrome, low-fidelity mobile portrait wireframes were drawn to validate layout hierarchy, touch-target placement, navigation flow, and accessibility features prior to implementing the interactive HTML5/CSS3/JS prototype. High-contrast visual styling and real Web Speech API playback were then built into the live browser prototype.
+      </p>
+
+      <div class="wf-grid">
+        <div class="wf-tile"><img src="../wireframes/individual/01-welcome.svg" alt="Wireframe 01 Welcome" /></div>
+        <div class="wf-tile"><img src="../wireframes/individual/02-dashboard.svg" alt="Wireframe 02 Dashboard" /></div>
+        <div class="wf-tile"><img src="../wireframes/individual/03-library.svg" alt="Wireframe 03 Library" /></div>
+        <div class="wf-tile"><img src="../wireframes/individual/04-details.svg" alt="Wireframe 04 Details" /></div>
+        <div class="wf-tile"><img src="../wireframes/individual/05-step-guide.svg" alt="Wireframe 05 Step Guide" /></div>
+        <div class="wf-tile"><img src="../wireframes/individual/06-audio-assistant.svg" alt="Wireframe 06 Audio Assistant" /></div>
+        <div class="wf-tile"><img src="../wireframes/individual/07-settings.svg" alt="Wireframe 07 Settings" /></div>
+        <div class="wf-tile"><img src="../wireframes/individual/08-progress.svg" alt="Wireframe 08 Progress" /></div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <h3>Key Accessibility Features Demonstrated</h3>
+          <ul>
+            <li><strong>Safety-First Layout (Screen 04):</strong> Prominent <code>[!] SAFETY INSTRUCTIONS</code> box and materials checklist appear <em>before</em> starting.</li>
+            <li><strong>Single-Step Focus (Screen 05):</strong> One large instruction per screen with high-contrast diagram, safety reminder, and oversized <em>Previous/Next</em> controls prevents losing place under zoom.</li>
+            <li><strong>Multimodal Audio (Screen 06):</strong> Explicit <code>AUDIO PLAYING</code> badge, Play/Pause/Replay/Stop, and speech speed selector (<code>0.75×–1.4×</code>).</li>
+            <li><strong>Live Personalisation (Screen 07):</strong> Text size, Dark/Black/Light themes, interface scale, increased spacing, reduced clutter, and preview box.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Included Safe Science Experiments (5 Labs)</h3>
+          <ol>
+            <li><strong>Plant Growth Observation</strong> (Biology) — yellow vs. black taped cups.</li>
+            <li><strong>Water Filtration Demonstration</strong> (Env. Science) — non-potable sand/gravel filter.</li>
+            <li><strong>Simple Electric Circuit</strong> (Physics) — safe 3V AA battery, rocker switch &amp; LED.</li>
+            <li><strong>States of Matter</strong> (Chemistry) — blue tinted ice, <em>no open flames</em>.</li>
+            <li><strong>Acid &amp; Base Indicator</strong> (Chemistry) — red cabbage juice with white card &amp; verbal check.</li>
+          </ol>
+          <p style="margin:2px 0 0;font-size:7.3pt;color:#334155"><strong>Also included:</strong> Teacher Information &amp; Classroom Guide module with demonstration activity table.</p>
+        </div>
+      </div>
+
+      <div class="placeholder-box">
+        <strong>Interactive Prototype &amp; Wireframe Files:</strong><br/>
+        • Local Prototype: <code>VISIONLAB/index.html</code> (HTML5 + CSS3 + JS + Web Speech API + LocalStorage — zero login/API required)<br/>
+        • Wireframes Board: <code>VISIONLAB/wireframes/wireframes.html</code> &amp; <code>wireframes/wireframes.svg</code> (8 individual SVGs + PNG export)<br/>
+        • Live Hosted Prototype URL: <code>[INSERT HOSTED URL IF DEPLOYED, E.G. GITHUB PAGES / NETLIFY]</code>
+      </div>
+    </div>
+    <div class="page-foot">
+      <span>VISIONLAB — HCI Final Documentation (UTeM)</span>
+      <span>Page 4 of 6 · Low-Fidelity Prototype</span>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 5 ==================== -->
+  <section class="page">
+    <div class="page-body">
+      <div class="run-head">
+        <strong>5. User Experience (UX) Rationale (15%)</strong>
+        <span>VISIONLAB · Usability, Engagement, Confidence &amp; Independence</span>
+      </div>
+
+      <p>
+        Designing accessible educational software goes beyond meeting contrast numbers—it directly shapes whether secondary school students with low vision feel capable, safe, and included during practical science lessons (ISO 9241-210:2019; Supalo et al., 2016). Below is the design rationale connecting VISIONLAB's prototype features to core UX dimensions. <em>(Note: These represent intended outcomes pending empirical usability testing.)</em>
+      </p>
+
+      <div class="two-col">
+        <div class="card">
+          <h3>A. Usability</h3>
+          <p>Usability depends on effortless learning, navigation, and control clarity:</p>
+          <ul>
+            <li><strong>Shallow 2-level navigation:</strong> All eight primary modules sit in a consistent top header, eliminating buried menus.</li>
+            <li><strong>Vertical reflow without drift:</strong> Single-step instructions and responsive scaling keep content inside the viewport so enlarged text never forces sideways scrolling.</li>
+            <li><strong>Large unambiguous targets:</strong> Buttons maintain <code>≥48–60px</code> height with icon + text labels, reducing mis-taps during hands-on bench work.</li>
+            <li><strong>Instant saved settings:</strong> Theme, font size, spacing, and speech speed apply live and persist in <code>LocalStorage</code>.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>B. Engagement</h3>
+          <p>Structured visual progress motivates active participation throughout the lesson:</p>
+          <ul>
+            <li><strong>Subject categories &amp; search:</strong> Five curriculum-aligned labs across Biology, Chemistry, Physics, and Environmental Science invite exploration.</li>
+            <li><strong>Interactive checklists:</strong> Ticking off required equipment turns passive reading into hands-on preparation.</li>
+            <li><strong>Achievable milestones:</strong> Live progress bars, step-jump buttons (<code>1..6</code>), and non-colour-only <code>✓ Completed</code> badges visually reward momentum.</li>
+            <li><strong>High-contrast SVG diagrams:</strong> Clean bold diagrams replace blurry textbook photos with clear visual anchoring.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>C. Confidence</h3>
+          <p>Uncertainty around spills, clear glassware, or misread instructions often drives lab hesitation:</p>
+          <ul>
+            <li><strong>Safety-first gating:</strong> Highlighted warning boxes appear before starting <em>and</em> repeat concisely on every step, reducing fear of hidden hazards.</li>
+            <li><strong>Low-hazard adaptations:</strong> Blue-tinted ice, dark backing mats, yellow/black tape labels, and flame-free methods make setup predictable.</li>
+            <li><strong>Repeatable verification:</strong> Learners can press <em>Repeat Instruction</em> or slow audio to <code>0.75×</code> as many times as needed without embarrassment.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>D. Independence</h3>
+          <p>The prototype shifts students from waiting on helpers toward self-directed execution:</p>
+          <ul>
+            <li><strong>Self-paced progression:</strong> Students control reading pace, audio playback, and step advancement independently rather than rushing to match peers.</li>
+            <li><strong>Personalised residual-vision choice:</strong> Dark Navy, Pure Black, or Light themes plus optional audio respect individual sight preferences rather than forcing one rigid mode (e.g., Braille-only).</li>
+            <li><strong>Reduced reading dependence:</strong> Enlarged text and TTS answer <em>"What is the next step?"</em> directly, freeing teachers to coach scientific thinking.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2>5.1 Emotional &amp; Motivational Factors Addressed</h2>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:20%">Factor</th>
+            <th style="width:38%">Challenge Experienced by Low-Vision Learners</th>
+            <th style="width:42%">Connected VISIONLAB Prototype Feature</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Confidence</strong></td>
+            <td>Anxiety about breaking glassware, spilling liquids, or making visible errors in front of classmates.</td>
+            <td>Pre-lab <code>[!]</code> Safety Box, per-step safety reminders, clear audio confirmation, and non-flame lab procedures.</td>
+          </tr>
+          <tr>
+            <td><strong>Frustration Reduction</strong></td>
+            <td>Eye strain from tiny fonts, pale colours, cluttered menus, and losing scroll position while zoomed.</td>
+            <td>Default Dark Navy HC theme, Large text (23px), vertical reflow scaling, and <em>Reduced Visual Clutter</em> mode.</td>
+          </tr>
+          <tr>
+            <td><strong>Sense of Achievement</strong></td>
+            <td>Being reduced to a passive listener who rarely completes an experiment personally.</td>
+            <td>Interactive materials checklist, step completion toggles, and Progress Tracker showing labs &amp; % completed.</td>
+          </tr>
+          <tr>
+            <td><strong>Learning Motivation</strong></td>
+            <td>Giving up quickly when faced with dense walls of text or overly verbose screen readers.</td>
+            <td>One instruction per step, concise secondary-school wording, and user-controlled Read / Pause / Speed audio.</td>
+          </tr>
+          <tr>
+            <td><strong>Inclusion &amp; Dignity</strong></td>
+            <td>Feeling singled out or sidelined (<em>"terpinggir"</em>) during group laboratory sessions.</td>
+            <td>Modern, mainstream web UI enabling equal hands-on roles alongside sighted peers with discrete headphone audio.</td>
+          </tr>
+          <tr>
+            <td><strong>Independence</strong></td>
+            <td>Constantly waiting for a friend or teacher to read bottle labels and worksheet lines aloud.</td>
+            <td>Persistent <code>LocalStorage</code> accessibility profile, keyboard shortcuts, and self-paced Step Guide + Audio dock.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>5.2 Supporting Inclusive Classroom Dynamics</h2>
+      <div class="card card-gold" style="margin-bottom:0">
+        <p style="margin:0">
+          Accessible software works best alongside thoughtful teaching practices. VISIONLAB's <strong>Teacher Information</strong> module advises educators to (1) ask each student how their residual vision works best, (2) pair digital large-text/audio guidance as an option alongside Braille, (3) avoid pale whiteboard markers and verbalise written cues, and (4) assign active hands-on tasks while maintaining calm safety supervision—never taking over the experiment from the student.
+        </p>
+      </div>
+    </div>
+    <div class="page-foot">
+      <span>VISIONLAB — HCI Final Documentation (UTeM)</span>
+      <span>Page 5 of 6 · UX Rationale</span>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 6 ==================== -->
+  <section class="page">
+    <div class="page-body">
+      <div class="run-head">
+        <strong>6. Usability Study Plan (25%) &amp; References</strong>
+        <span>VISIONLAB · Proposed Evaluation Protocol</span>
+      </div>
+
+      <p style="font-size:7.9pt">
+        <strong>Proposed Plan Notice:</strong> This evaluation plan outlines how VISIONLAB will be validated <em>after</em> institutional and parental ethics approval. <strong>No actual participants have been tested</strong>; all target metrics represent <strong>proposed benchmarks</strong>, not study findings.
+      </p>
+
+      <div class="two-col">
+        <div class="card" style="margin-bottom:5px;padding:5px 7px">
+          <h3>A. Proposed Target Participants</h3>
+          <ul style="font-size:7.6pt">
+            <li><strong>5–8 Low-Vision Secondary Students</strong> (ages 13–17, Form 1–5; varied residual vision; subject to parental/guardian &amp; school consent).</li>
+            <li><strong>2–3 Science Teachers</strong> (evaluate safety clarity &amp; lab fit).</li>
+            <li><strong>1–2 Special Education Teachers</strong> (evaluate accessibility flexibility).</li>
+          </ul>
+        </div>
+        <div class="card" style="margin-bottom:5px;padding:5px 7px">
+          <h3>B. Testing Methods (Mixed Approach)</h3>
+          <ol style="font-size:7.6pt">
+            <li><strong>Task-Based Usability Testing</strong> (T1–T7 observed silently).</li>
+            <li><strong>Think-Aloud Protocol</strong> (verbalise expectations/confusion).</li>
+            <li><strong>Post-Test Questionnaire</strong> (accessible SUS + Likert; Brooke, 1996).</li>
+            <li><strong>Short Semi-Structured Interview</strong> (5–10 min debrief).</li>
+          </ol>
+        </div>
+      </div>
+
+      <h2>6.1 Standardized Testing Tasks &amp; Procedure</h2>
+      <div class="two-col">
+        <div style="font-size:7.6pt">
+          <strong>Core Tasks (T1–T7):</strong>
+          <ol style="margin-top:2px">
+            <li><strong>T1:</strong> Find a science experiment in the library.</li>
+            <li><strong>T2:</strong> Read objectives, materials &amp; safety instructions.</li>
+            <li><strong>T3:</strong> Start the step-by-step experiment guide.</li>
+            <li><strong>T4:</strong> Use Audio Assistance to listen &amp; replay slower.</li>
+            <li><strong>T5:</strong> Change text size and contrast/theme.</li>
+            <li><strong>T6:</strong> Complete and mark at least 3 experiment steps.</li>
+            <li><strong>T7:</strong> Check overall experiment progress.</li>
+          </ol>
+        </div>
+        <div style="font-size:7.6pt">
+          <strong>Session Procedure (~35–45 min):</strong>
+          <ol style="margin-top:2px">
+            <li>Participant briefing (testing the app, not the user).</li>
+            <li>Consent/assent &amp; preferred zoom/audio needs check.</li>
+            <li>Brief prototype introduction (low-fi or live web).</li>
+            <li>Task execution (T1–T7) with concurrent think-aloud.</li>
+            <li>Observation &amp; anonymised timing/error logging.</li>
+            <li>Accessible post-test questionnaire (SUS + confidence).</li>
+            <li>Short debrief interview → Analysis &amp; iterative redesign.</li>
+          </ol>
+        </div>
+      </div>
+
+      <h2>6.2 Evaluation Metrics &amp; Proposed Targets</h2>
+      <table class="small-tbl">
+        <thead>
+          <tr>
+            <th style="width:17%">Dimension / Metric</th>
+            <th style="width:28%">Measurement Method</th>
+            <th style="width:24%">Proposed Target <em>(Not Actual)</em></th>
+            <th style="width:31%">Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Effectiveness:</strong> Completion</td><td>Observation checklist (T1–T7)</td><td>≥ 85% unassisted / minor hint</td><td>Confirm core student tasks succeed.</td></tr>
+          <tr><td><strong>Effectiveness:</strong> Safety &amp; Errors</td><td>Safety recall (T2); error count</td><td>100% notice safety; ≤1 minor error</td><td>Verify hazard prevention &amp; clarity.</td></tr>
+          <tr><td><strong>Efficiency:</strong> Time &amp; Steps</td><td>Timed log; nav-step count</td><td>Median ≤ 45–60 s per core task</td><td>Check low navigation friction.</td></tr>
+          <tr><td><strong>Satisfaction:</strong> SUS &amp; Ease</td><td>Adapted SUS + 5-pt Likert</td><td>Mean SUS ≥ 70/100; Ease ≥ 4.0/5</td><td>Benchmark perceived usability.</td></tr>
+          <tr><td><strong>Satisfaction:</strong> Confidence</td><td>Post-test 5-pt confidence item</td><td>Mean ≥ 4.0 / 5.0</td><td>Measure emotional readiness.</td></tr>
+          <tr><td><strong>Accessibility:</strong> Visual &amp; Audio</td><td>Readability/contrast/TTS rating</td><td>≥ 85% clear; Audio ≥ 4.0/5</td><td>Validate contrast &amp; Web Speech UX.</td></tr>
+          <tr><td><strong>Accessibility:</strong> Keyboard/SR</td><td><code>Tab</code>/<code>Alt</code> + NVDA/TalkBack audit</td><td>100% controls keyboard operable</td><td>Verify WCAG 2.2 AA operability.</td></tr>
+        </tbody>
+      </table>
+
+      <h2>6.3 Ethical Considerations</h2>
+      <p style="font-size:7.6pt">
+        All future testing requires (1) written <strong>informed consent</strong> plus <strong>parental/guardian consent and student assent</strong> for minors; (2) strictly <strong>voluntary participation</strong> with right to withdraw at any time with zero penalty; (3) full <strong>anonymisation</strong> (codes <code>P01–P08</code>, recordings deleted post-analysis); (4) <strong>accessible testing materials</strong> (large print, high-contrast digital, or audio); and (5) <strong>supervision and safety</strong> using software walkthroughs only without hazardous lab chemicals.
+      </p>
+
+      <div class="placeholder-box" style="margin:4px 0 6px;padding:4.5px 8px">
+        <strong>1-Minute Low-Fidelity Prototype Video (YouTube Submission Placeholder):</strong><br/>
+        YouTube Video Link: <code>[INSERT YOUTUBE URL AFTER UPLOAD]</code> &nbsp;·&nbsp; <em>Plan files: <code>video/video_storyboard.md</code>, <code>video_script.md</code>, <code>video_shot_list.md</code></em>
+      </div>
+
+      <h2>6.4 References (APA 7th Edition)</h2>
+      <div class="refs">
+        <p>Brooke, J. (1996). SUS: A quick and dirty usability scale. In P. W. Jordan, B. Thomas, B. A. Weerdmeester, &amp; I. L. McClelland (Eds.), <em>Usability evaluation in industry</em> (pp. 189–194). Taylor &amp; Francis.</p>
+        <p>International Organization for Standardization. (2019). <em>Ergonomics of human-system interaction — Part 210: Human-centred design for interactive systems</em> (ISO Standard No. 9241-210:2019). https://www.iso.org/standard/77520.html</p>
+        <p>Nielsen, J. (1994, updated 2020). <em>10 usability heuristics for user interface design</em>. Nielsen Norman Group. https://www.nngroup.com/articles/ten-usability-heuristics/</p>
+        <p>Seeman-Horwitz, L., Montgomery, R. B., Lee, S., &amp; Ran, R. (Eds.). (2021). <em>Making content usable for people with cognitive and learning disabilities</em>. W3C Working Group Note. https://www.w3.org/TR/coga-usable/</p>
+        <p>Supalo, C. A., Humphrey, J. R., Mallouk, T. E., Wohlers, H. D., &amp; Carlsen, W. S. (2016). Examining the use of adaptive technologies to increase the hands-on participation of students with blindness or low vision in secondary-school chemistry and physics. <em>Chemistry Education Research and Practice</em>, 17(4), 1174–1189. https://doi.org/10.1039/C6RP00141F</p>
+        <p>World Wide Web Consortium. (2023, October 5). <em>Web Content Accessibility Guidelines (WCAG) 2.2</em>. W3C Recommendation. https://www.w3.org/TR/WCAG22/</p>
+      </div>
+    </div>
+    <div class="page-foot">
+      <span>VISIONLAB — HCI Final Documentation (UTeM)</span>
+      <span>Page 6 of 6 · Usability Study Plan &amp; References</span>
+    </div>
+  </section>
+
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VISIONLAB — Low-Fidelity Wireframes &amp; User Flows</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f4f4f4;
+      color: #111111;
+      line-height: 1.45;
+    }
+    .wrap { max-width: 1280px; margin: 0 auto; }
+    header {
+      background: #ffffff;
+      border: 2px solid #111111;
+      border-radius: 10px;
+      padding: 18px 22px;
+      margin-bottom: 22px;
+    }
+    h1 { margin: 0 0 6px; font-size: 24px; }
+    h2 { margin: 26px 0 12px; font-size: 19px; border-bottom: 2px solid #111; padding-bottom: 4px; }
+    p.sub { margin: 0; color: #333333; font-size: 14px; }
+    .toolbar { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 10px; }
+    .toolbar a {
+      display: inline-block;
+      padding: 8px 14px;
+      background: #111111;
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+    .toolbar a.alt { background: #e6e6e6; color: #111111; border: 1.5px solid #111111; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(220px, 1fr));
+      gap: 18px;
+    }
+    .wf-card {
+      background: #ffffff;
+      border: 2px solid #222222;
+      border-radius: 8px;
+      padding: 10px;
+      text-align: center;
+    }
+    .wf-card img { width: 100%; height: auto; display: block; }
+    .wf-note {
+      margin-top: 8px;
+      font-size: 12px;
+      text-align: left;
+      color: #222222;
+      background: #f6f6f6;
+      border-top: 1px dashed #666666;
+      padding: 6px 8px;
+    }
+    .diagram-box {
+      background: #ffffff;
+      border: 2px solid #222222;
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 18px;
+    }
+    .diagram-box img { width: 100%; height: auto; display: block; }
+    @media (max-width: 980px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>VISIONLAB — Low-Fidelity Wireframes (8 Mobile Screens)</h1>
+      <p class="sub">Grayscale concept wireframes for secondary school low-vision science experiment guidance. Prepared for UTeM HCI Group Assignment.</p>
+      <div class="toolbar">
+        <a href="../index.html">← Back to Interactive Prototype</a>
+        <a href="wireframes.svg" class="alt">Open Combined SVG</a>
+        <a href="#flows" class="alt">Jump to User Flow Diagrams ↓</a>
+      </div>
+    </header>
+
+    <div class="grid">
+      <div class="wf-card">
+        <img src="individual/01-welcome.svg" alt="Low-fidelity wireframe of Welcome Screen" />
+        <div class="wf-note"><strong>Annotation:</strong> Large primary Start button, instant Accessibility shortcut, and audio intro option reduce entry barriers.</div>
+      </div>
+      <div class="wf-card">
+        <img src="individual/02-dashboard.svg" alt="Low-fidelity wireframe of Dashboard" />
+        <div class="wf-note"><strong>Annotation:</strong> Resume card avoids searching; 2×2 subject grid uses generous touch targets; quick A-/A+/Contrast bar stays visible.</div>
+      </div>
+      <div class="wf-card">
+        <img src="individual/03-library.svg" alt="Low-fidelity wireframe of Experiment Library" />
+        <div class="wf-note"><strong>Annotation:</strong> Simple search + subject chips filter 5 safe experiments with clear duration, difficulty, and progress text.</div>
+      </div>
+      <div class="wf-card">
+        <img src="individual/04-details.svg" alt="Low-fidelity wireframe of Experiment Details" />
+        <div class="wf-note"><strong>Annotation:</strong> Safety box appears BEFORE the start button with warning symbol [!] so hazards are never missed.</div>
+      </div>
+      <div class="wf-card">
+        <img src="individual/05-step-guide.svg" alt="Low-fidelity wireframe of Step-by-Step Guide" />
+        <div class="wf-note"><strong>Annotation:</strong> Strictly one instruction per screen prevents horizontal scrolling and lost place during magnification.</div>
+      </div>
+      <div class="wf-card">
+        <img src="individual/06-audio-assistant.svg" alt="Low-fidelity wireframe of Audio Assistant" />
+        <div class="wf-note"><strong>Annotation:</strong> Explicit Audio Playing status badge + oversized Play, Pause, Replay, Stop, and Speech Speed controls.</div>
+      </div>
+      <div class="wf-card">
+        <img src="individual/07-settings.svg" alt="Low-fidelity wireframe of Accessibility Settings" />
+        <div class="wf-note"><strong>Annotation:</strong> Grouped text size, theme/contrast, scaling, spacing/clutter toggles with live preview box.</div>
+      </div>
+      <div class="wf-card">
+        <img src="individual/08-progress.svg" alt="Low-fidelity wireframe of Progress Tracker" />
+        <div class="wf-note"><strong>Annotation:</strong> Dual metrics (labs done + %) with non-colour-only labels (DONE ✓ / 3/6) for accessible feedback.</div>
+      </div>
+    </div>
+
+    <h2 id="flows">Task Flows &amp; Information Architecture Diagrams</h2>
+    <div class="diagram-box">
+      <img src="../diagrams/user-flow.svg" alt="Main student user flow diagram" />
+    </div>
+    <div class="diagram-box">
+      <img src="../diagrams/accessibility-flow.svg" alt="Accessibility settings personalisation flow diagram" />
+    </div>
+    <div class="diagram-box">
+      <img src="../diagrams/navigation-flow.svg" alt="Navigation and information architecture diagram" />
+    </div>
+  </div>
+</body>
+</html>
